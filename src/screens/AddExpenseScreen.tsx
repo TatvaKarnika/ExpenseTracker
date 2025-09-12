@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+import { View, Text, TextInput, Button } from "react-native";
+import styles from "../styles/addExpenseScreen";
 
 export default function AddExpenseScreen() {
     const [title, setTitle] = useState("");
@@ -26,21 +27,9 @@ export default function AddExpenseScreen() {
                 keyboardType="numeric"
                 value={amount}
                 onChangeText={setAmount}
-            />
+            />  
 
             <Button title="Save Expense" onPress={handleSave} />
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, padding: 20 },
-    label: { fontSize: 16, marginTop: 10 },
-    input: {
-        borderWidth: 1,
-        borderColor: "#ccc",
-        borderRadius: 8,
-        padding: 10,
-        marginTop: 5,
-    },
-});

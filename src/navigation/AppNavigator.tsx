@@ -1,8 +1,9 @@
-import React from "react";
-import { NavigationContainer } from "@react-navigation/native";
+import React, { useState } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import HomeScreen from "../screens/HomeScreen";
 import AddExpenseScreen from "../screens/AddExpenseScreen";
+import { logOut } from "../services/authService";
+import { Menu, IconButton } from "react-native-paper";
 
 export type RootStackParamList = {
     Home: undefined;
@@ -11,13 +12,47 @@ export type RootStackParamList = {
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-export default function AppNavigator() {
+const HeaderMenu = () => {
+    const [visible, setVisible] = useState(false);
+
+    const openMenu = () => setVisible(true);
+    const closeMenu = () => setVisible(false);
+
+    const handleLogout = async () => {
+        closeMenu();
+        await logOut(); // Sign out from Firebase
+    };
+
     return (
-        <NavigationContainer>
-            <Stack.Navigator initialRouteName="Home">
-                <Stack.Screen name="Home" component={HomeScreen} />
-                <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
-            </Stack.Navigator>
-        </NavigationContainer>
+        <Menu
+            visible={visible}
+            onDismiss={closeMenu}
+            anchor={
+                <IconButton
+                    icon="dots-vertical"
+                    size={24}
+                    onPress={openMenu}
+                />
+            }
+        >
+            <Menu.Item onPress={handleLogout} title="Logout" />
+        </Menu>
+    );
+};
+
+const headerMenuElement = <HeaderMenu />;
+
+const AppNavigator = () => {
+    return (
+        <Stack.Navigator initialRouteName="Home" id={undefined}>
+            <Stack.Screen name="Home" component={HomeScreen}
+                options={{
+                    headerTitle: 'Expenses',
+                    headerRight: () => headerMenuElement
+                }} />
+            <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
+        </Stack.Navigator>
     );
 }
+
+export default AppNavigator;

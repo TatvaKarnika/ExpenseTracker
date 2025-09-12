@@ -1,8 +1,8 @@
 import React from "react";
-import { View, Text, Button, StyleSheet } from "react-native";
+import { View, Text, Button } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../navigation/AppNavigator";
-
+import styles from "../styles/homeScreenStyle";
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
 export default function HomeScreen({ navigation }: Props) {
@@ -13,8 +13,3 @@ export default function HomeScreen({ navigation }: Props) {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, alignItems: "center", justifyContent: "center" },
-    title: { fontSize: 24, fontWeight: "bold", marginBottom: 20 },
-});
